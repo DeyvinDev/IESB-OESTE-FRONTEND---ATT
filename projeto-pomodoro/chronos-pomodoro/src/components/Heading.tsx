@@ -1,7 +1,11 @@
-// src/components/Heading.jsx
-import styles from './Heading.module.css';
+// src/components/Heading.tsx
 
-export function Heading() {
-  // A classe 'heading' agora é acessada como uma propriedade do objeto 'styles'
-  return <h1 className={styles.heading}>Olá, Mundo!</h1>;
+// 1. Criamos o "contrato" do componente
+type HeadingProps = {
+  children: string; // Inicialmente, dizemos que children será apenas texto
+};
+
+// 2. Aplicamos o tipo ao parâmetro da função (props: HeadingProps)
+export function Heading(props: HeadingProps) {
+  return <h1 className='heading'>{props.children}</h1>;
 }
