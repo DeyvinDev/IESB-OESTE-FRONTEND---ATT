@@ -1,19 +1,19 @@
-// src/App.tsx
-
-import { Container } from './components/Container';
 import { Heading } from './components/Heading';
+import { Container } from './components/Container';
+import { Logo } from './components/Logo';
+
+import './styles/theme.css';
+import './styles/global.css';
 
 export function App() {
   return (
     <>
-      {/* Seção 1: Logo */}
       <Container>
-        <Heading>Logo</Heading>
+        <Logo />
       </Container>
 
-      {/* Seção 2: Menu */}
       <Container>
-        <Heading>Menu</Heading>
+        <Heading>MENU</Heading>
       </Container>
     </>
   );
