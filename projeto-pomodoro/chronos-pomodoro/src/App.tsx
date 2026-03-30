@@ -1,18 +1,35 @@
-// Importações de estilo (sempre no topo)
-import './styles/theme.css';
-import './styles/global.css';
-
-// Componentes e libs
-import { Heading } from './components/Heading';
-import { Timer } from 'lucide-react';
+// src/App.jsx
 
 export function App() {
   return (
-    <Heading>
-      Histórico
-      <button>
-        <Timer />
-      </button>
-    </Heading>
+    <>
+      {/* Seção 1: Logo */}
+      <div className='container'>
+        <div className='content'>
+          <p>Logo do App</p>
+        </div>
+      </div>
+
+      {/* Seção 2: Menu */}
+      <div className='container'>
+        <div className='content'>
+          <p>Menu de Navegação</p>
+        </div>
+      </div>
+
+      {/* Seção 3: Formulário / Cronômetro */}
+      <div className='container'>
+        <div className='content'>
+          <p>Área do Cronômetro</p>
+        </div>
+      </div>
+
+      {/* Seção 4: Footer */}
+      <div className='container'>
+        <div className='content'>
+          <p>Rodapé da Página</p>
+        </div>
+      </div>
+    </>
   );
 }
