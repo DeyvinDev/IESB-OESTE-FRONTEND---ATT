@@ -1,17 +1,18 @@
-// src/App.jsx
-
-// 1º: Importamos as variáveis (o tema)
+// Importações de estilo (sempre no topo)
 import './styles/theme.css';
-// 2º: Importamos os estilos globais
 import './styles/global.css';
 
-import { Heading } from './components/Heading.js';
-
+// Componentes e libs
+import { Heading } from './components/Heading';
+import { Timer } from 'lucide-react';
 
 export function App() {
   return (
-    <>
-      <Heading />
-    </>
+    <Heading>
+      Histórico
+      <button>
+        <Timer />
+      </button>
+    </Heading>
   );
 }
