@@ -1,6 +1,6 @@
 // src/App.tsx
 
-import { Container } from './components/container';
+import { Container } from './components/Container';
 import { Heading } from './components/Heading';
 
 export function App() {
