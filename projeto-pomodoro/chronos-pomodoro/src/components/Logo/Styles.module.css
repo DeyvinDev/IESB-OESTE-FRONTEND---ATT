@@ -21,7 +21,7 @@
 
 /* Efeito ao passar o mouse: escurece a cor primária em 50% */
 .logoLink:hover {
-  filter: brightness(50%);
+  filter: brightness(80%);
 }
 
 /* Alterando o tamanho do ícone SVG direto pelo CSS */
