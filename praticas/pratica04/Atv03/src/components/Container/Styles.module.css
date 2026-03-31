@@ -1,0 +1,17 @@
+/* src/components/Container.module.css */
+
+.container {
+  max-width: 96rem; /* leve ajuste */
+  margin: 0 auto;
+}
+
+.content {
+  padding: 2.4rem; /* menos espaçado, mais clean */
+  
+  /* estilo autoral */
+  border-radius: 12px;
+  background-color: #f9f9f9;
+  
+  /* leve sombra pra destacar */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
