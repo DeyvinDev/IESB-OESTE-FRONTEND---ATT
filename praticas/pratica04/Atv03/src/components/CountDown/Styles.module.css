@@ -1,0 +1,12 @@
+.container {
+  font-size: clamp(7rem, 28vw, 15rem);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+
+
+  letter-spacing: -0.05em;
+  
+
+  color: var(--text-default);
+}
