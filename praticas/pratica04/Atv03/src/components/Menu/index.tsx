@@ -1,25 +1,35 @@
-import { HistoryIcon, HouseIcon, SettingsIcon, SunIcon } from 'lucide-react';
+import {
+  HistoryIcon,
+  HouseIcon,
+  SettingsIcon,
+  SunIcon,
+  MoonIcon,
+} from 'lucide-react';
 import styles from './styles.module.css';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-// Tipagem restrita: O tema SÓ pode ser 'dark' ou 'light'
 type AvailableThemes = 'dark' | 'light';
 
 export function Menu() {
   const [theme, setTheme] = useState<AvailableThemes>('dark');
 
-  // Tipagem do evento de clique em um link (âncora) no React
   function handleThemeChange(
     event: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
   ) {
-    event.preventDefault(); // Impede que o navegador siga o link (href='#')
+    event.preventDefault();
 
-    console.log('Clicado', Date.now());
+    setTheme((prevTheme) => {
+      return prevTheme === 'dark' ? 'light' : 'dark';
+    });
   }
+
+  // Atualiza o atributo no HTML sempre que o tema mudar
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
 
   return (
     <nav className={styles.menu}>
-      {/* Texto temporário para vermos o estado atual na tela */}
       <h1>{theme}</h1>
 
       <a
@@ -56,7 +66,7 @@ export function Menu() {
         title='Mudar Tema'
         onClick={handleThemeChange}
       >
-        <SunIcon />
+        {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
       </a>
     </nav>
   );
