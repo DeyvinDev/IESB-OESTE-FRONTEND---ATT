@@ -1,18 +1,27 @@
 import {
   HistoryIcon,
   HouseIcon,
+  MoonIcon,
   SettingsIcon,
   SunIcon,
-  MoonIcon,
 } from 'lucide-react';
+
 import styles from './styles.module.css';
 import { useEffect, useState } from 'react';
 
 type AvailableThemes = 'dark' | 'light';
 
 export function Menu() {
-  const [theme, setTheme] = useState<AvailableThemes>('dark');
+  // Recupera o tema salvo no navegador
+  const [theme, setTheme] = useState<AvailableThemes>(() => {
+    const savedTheme = localStorage.getItem(
+      'theme',
+    ) as AvailableThemes | null;
 
+    return savedTheme ?? 'dark';
+  });
+
+  // Alterna o tema
   function handleThemeChange(
     event: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
   ) {
@@ -23,14 +32,22 @@ export function Menu() {
     });
   }
 
-  // Atualiza o atributo no HTML sempre que o tema mudar
+  // Atualiza o HTML e salva no localStorage
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+
+    localStorage.setItem('theme', theme);
+
+    return () => {
+      console.log('Limpando efeito anterior...');
+    };
   }, [theme]);
 
   return (
     <nav className={styles.menu}>
-      <h1>{theme}</h1>
+      <h1 className={styles.themeText}>
+        Tema atual: {theme}
+      </h1>
 
       <a
         className={styles.menuLink}
