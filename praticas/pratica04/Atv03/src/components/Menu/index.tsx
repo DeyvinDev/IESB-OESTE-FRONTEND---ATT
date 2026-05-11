@@ -5,50 +5,39 @@ import {
   SettingsIcon,
   SunIcon,
 } from 'lucide-react';
-
 import styles from './styles.module.css';
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
 
 type AvailableThemes = 'dark' | 'light';
 
 export function Menu() {
-  // Recupera o tema salvo no navegador
+  // 1. Busca o valor inicial do localStorage
   const [theme, setTheme] = useState<AvailableThemes>(() => {
-    const savedTheme = localStorage.getItem(
-      'theme',
-    ) as AvailableThemes | null;
-
-    return savedTheme ?? 'dark';
+    const storageTheme = localStorage.getItem('theme');
+    return (storageTheme as AvailableThemes) || 'dark';
   });
 
-  // Alterna o tema
+  // 2. Mapeamento de ícones (Evita ifs/ternários no JSX)
+  const nextThemeIcon = {
+    dark: <SunIcon />,
+    light: <MoonIcon />,
+  };
+
   function handleThemeChange(
     event: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
   ) {
     event.preventDefault();
-
-    setTheme((prevTheme) => {
-      return prevTheme === 'dark' ? 'light' : 'dark';
-    });
+    setTheme(prevTheme => (prevTheme === 'dark' ? 'light' : 'dark'));
   }
 
-  // Atualiza o HTML e salva no localStorage
+  // 3. Efeito colateral: Muda o HTML e salva no localStorage
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-
     localStorage.setItem('theme', theme);
-
-    return () => {
-      console.log('Limpando efeito anterior...');
-    };
   }, [theme]);
 
   return (
     <nav className={styles.menu}>
-      <h1 className={styles.themeText}>
-        Tema atual: {theme}
-      </h1>
-
       <a
         className={styles.menuLink}
         href='#'
@@ -83,7 +72,8 @@ export function Menu() {
         title='Mudar Tema'
         onClick={handleThemeChange}
       >
-        {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+        {/* Renderiza o ícone dinamicamente baseado na chave atual */}
+        {nextThemeIcon[theme]}
       </a>
     </nav>
   );
